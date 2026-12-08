@@ -1,0 +1,17 @@
+from abc import ABC, abstractmethod
+from .position import Position
+class MathOperation(ABC):
+    symbol: str
+    num_of_operands: int
+    priority: int
+    position: Position
+
+    @abstractmethod
+    def calculate(self, operands: list[float]) -> float:
+        """
+        Calculate the result of the operation
+
+        Receives a list of operands with exactly num_of_operands elements
+        Returns the result of applying the operator to the operands
+        """
+        pass
