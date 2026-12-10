@@ -1,0 +1,57 @@
+from .position import Position
+from .math_operation import MathOperation
+from .unary_minus import UnaryMinus
+from .operator_dictionary import OperatorDictionary
+
+
+class ExpressionAnalyzer:
+
+
+
+    @staticmethod
+    def analyze(expression: str) ->list[float|MathOperation|str]:
+        """
+            Receive a string and convert it into a list.
+            Convert numbers to floats, keep parentheses as strings,
+            and convert operators to their matching objects.
+            Distinguish between the three types of minus.
+            """
+        expression = expression.replace(" ", "").replace("\t", "")
+        expression_list = []
+        i=0
+        while i<len(expression):
+            save_num = []
+            while i<len(expression) and (expression[i]=="." or expression[i].isdigit()):
+                save_num.append(expression[i])
+                i+=1
+            if save_num:
+                expression_list.append(float("".join(save_num)))
+                continue
+            if expression[i]=="(" or expression[i]==")":
+               expression_list.append(expression[i])
+               i+=1
+               continue
+            else :
+                if expression[i]=="-":
+                    expression_list.append(OperatorDictionary.get_operator(ExpressionAnalyzer._identify_minus(expression_list)))
+                else:
+                    expression_list.append(OperatorDictionary.get_operator(expression[i]))
+                i+=1
+
+        return expression_list
+
+
+    @staticmethod
+    def _identify_minus(expression_list:list[float|MathOperation|str]) ->str:
+        """
+           Identify the minus type based on the previous element
+           and return its matching dictionary key.
+           """
+        # unary minus is at the beginning of an expression or after another unary minus
+        if not expression_list or expression_list[-1]=="(" or isinstance(expression_list[-1], UnaryMinus):
+            return "unary_minus"
+        # subtraction is after a number, a closing parenthesis or a postfix operator
+        if expression_list[-1]==")" or type(expression_list[-1]) == float or isinstance(expression_list[-1], MathOperation) and expression_list[-1].position==Position.POSTFIX:
+            return "subtract_minus"
+        # Return the remaining minus type.
+        return "sign_minus"
