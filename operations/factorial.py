@@ -15,4 +15,4 @@ class Factorial(UnaryOperation):
         for i in range(1,int(operands[0]) + 1):
             result *= i
 
-        return result
+        return float(result)

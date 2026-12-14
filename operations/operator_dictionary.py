@@ -12,7 +12,7 @@ from .factorial import Factorial
 from .unary_minus import UnaryMinus
 from .sign_minus import SignMinus
 from .math_operation import MathOperation
-
+from .exceptions import InvalidCharacterError
 
 class OperatorDictionary:
     __operators = {
@@ -35,5 +35,5 @@ class OperatorDictionary:
     @classmethod
     def get_operator(cls, key: str) -> MathOperation:
         if key not in cls.__operators:
-            raise ValueError("Operator not found")
+            raise InvalidCharacterError(f"Unknown character: {key}")
         return cls.__operators[key]

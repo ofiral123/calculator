@@ -1,0 +1,77 @@
+from .position import Position
+from .math_operation import MathOperation
+from .unary_minus import UnaryMinus
+from .sign_minus import SignMinus
+from .negation import Negation
+from .exceptions import InvalidExpressionError
+
+
+class ExpressionValidator:
+        __allowed_next = {
+            "NUMBER": {"INFIX", "POSTFIX", "CLOSE_PARENTHESIS"},
+            "INFIX": {"NUMBER", "SIGN_MINUS", "NEGATION", "OPEN_PARENTHESIS"},
+            "POSTFIX": {"INFIX", "POSTFIX", "CLOSE_PARENTHESIS"},
+            "UNARY_MINUS": {"NUMBER", "UNARY_MINUS", "OPEN_PARENTHESIS"},
+            "SIGN_MINUS": {"NUMBER", "SIGN_MINUS", "OPEN_PARENTHESIS"},
+            "NEGATION": {"NUMBER", "SIGN_MINUS", "OPEN_PARENTHESIS"},
+            "OPEN_PARENTHESIS": {"NUMBER", "UNARY_MINUS", "NEGATION", "OPEN_PARENTHESIS"},
+            "CLOSE_PARENTHESIS": {"INFIX", "POSTFIX", "CLOSE_PARENTHESIS"}
+        }
+
+        @staticmethod
+        def _get_key(item: float | MathOperation | str) -> str:
+            if type(item) is float:
+                return "NUMBER"
+            elif item == "(":
+                return "OPEN_PARENTHESIS"
+            elif item == ")":
+                return "CLOSE_PARENTHESIS"
+            elif isinstance(item,UnaryMinus):
+                return "UNARY_MINUS"
+            elif isinstance(item, SignMinus):
+                return "SIGN_MINUS"
+            elif isinstance(item, Negation):
+                return "NEGATION"
+            elif isinstance(item,MathOperation)  and item.position==Position.INFIX:
+                return "INFIX"
+            elif isinstance(item,MathOperation)  and item.position==Position.POSTFIX:
+                return "POSTFIX"
+            raise ValueError("Unknown item type")
+
+        @staticmethod
+        def _validate_boundaries(expression_list):
+            if not expression_list:
+                raise InvalidExpressionError("Empty expression list")
+            first_item=ExpressionValidator._get_key(expression_list[0])
+            last_item=ExpressionValidator._get_key(expression_list[-1])
+            if first_item !="NUMBER" and first_item !="OPEN_PARENTHESIS" and not (isinstance(expression_list[0],MathOperation) and  expression_list[0].position==Position.PREFIX):
+                raise InvalidExpressionError("Invalid start of expression")
+            if last_item !="NUMBER" and last_item !="CLOSE_PARENTHESIS" and last_item !="POSTFIX":
+                raise InvalidExpressionError("Invalid end of expression")
+
+        @staticmethod
+        def _validate_parentheses(expression_list):
+            counter=0
+            for item in expression_list:
+                if item =="(":
+                    counter+=1
+                elif item ==")":
+                    counter-=1
+                if counter<0:
+                    raise InvalidExpressionError("Invalid parentheses")
+            if counter!=0:
+                raise InvalidExpressionError("Invalid parentheses")
+
+
+        @classmethod
+        def _validate_order(cls,expression_list):
+            for i in range(len(expression_list)-1):
+                item=cls._get_key(expression_list[i])
+                next_item=cls._get_key(expression_list[i+1])
+                if next_item not in cls.__allowed_next[item]:
+                    raise InvalidExpressionError("Invalid order")
+        @classmethod
+        def validate(cls, expression_list):
+            cls._validate_boundaries(expression_list)
+            cls._validate_parentheses(expression_list)
+            cls._validate_order(expression_list)
