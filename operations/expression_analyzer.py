@@ -2,6 +2,7 @@ from .position import Position
 from .math_operation import MathOperation
 from .unary_minus import UnaryMinus
 from .operator_dictionary import OperatorDictionary
+from .exceptions import InvalidNumberError
 
 
 class ExpressionAnalyzer:
@@ -25,7 +26,11 @@ class ExpressionAnalyzer:
                 save_num.append(expression[i])
                 i+=1
             if save_num:
-                expression_list.append(float("".join(save_num)))
+                try:
+                    expression_list.append(float("".join(save_num)))
+
+                except ValueError:
+                    raise InvalidNumberError(f"Invalid number: {''.join(save_num)}")
                 continue
             if expression[i]=="(" or expression[i]==")":
                expression_list.append(expression[i])
