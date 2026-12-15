@@ -32,6 +32,20 @@ class ExpressionSolver:
 
     @classmethod
     def _solve_without_parentheses(cls, expression_list):
-        
+        while (len(expression_list)>1):
+            prior_index = cls._find_highest_priority(expression_list)
+            if prior_index==-1:
+                raise ValueError("No operator available for calculation")
+            before =prior_index-1
+            between=prior_index
+            after=prior_index+1
 
+            if expression_list[between].position==Position.INFIX:
+                expression_list[before:after+1]=[expression_list[between].calculate([expression_list[before],expression_list[after]])]
 
+            elif expression_list[between].position==Position.POSTFIX:
+                expression_list[before:between + 1] = [expression_list[between].calculate([expression_list[before]])]
+
+            elif expression_list[between].position==Position.PREFIX:
+                expression_list[between:after + 1] = [expression_list[between].calculate([expression_list[after]])]
+        return expression_list[0]
