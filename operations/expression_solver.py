@@ -49,3 +49,21 @@ class ExpressionSolver:
             elif expression_list[between].position==Position.PREFIX:
                 expression_list[between:after + 1] = [expression_list[between].calculate([expression_list[after]])]
         return expression_list[0]
+
+    @classmethod
+    def solve(cls, expression_list):
+        list_of_parentheses = []
+
+
+        i=0
+        while(i<len(expression_list)):
+            if expression_list[i]=="(":
+                    list_of_parentheses.append(i)
+            elif expression_list[i]==")":
+                expression_list[list_of_parentheses[-1]:i+1]=[cls._solve_without_parentheses(expression_list[list_of_parentheses[-1]+1:i])]
+                i=list_of_parentheses.pop()
+
+            i += 1
+
+
+        return cls._solve_without_parentheses(expression_list)
