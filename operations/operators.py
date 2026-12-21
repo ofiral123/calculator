@@ -79,7 +79,12 @@ class Average(BinaryOperation):
     priority = 5
 
     def calculate(self, operands: list[float]) -> float:
-        return (operands[0]+operands[1])/ 2
+        result = operands[0] + operands[1]
+
+        if result == float("inf") or result == float("-inf"):
+            return operands[0] / 2 + operands[1] / 2
+
+        return result / 2
 
 
 class Negation(UnaryOperation):
@@ -100,6 +105,8 @@ class Factorial(UnaryOperation):
         # Factorial is only defined for non negative integers
         if operands[0] % 1 != 0 or operands[0] < 0:
             raise ValueError("Factorial requires a non negative integer")
+        elif operands[0]>170:
+            raise OverflowError
         result = 1
         for i in range(1,int(operands[0]) + 1):
             result *= i
