@@ -4,19 +4,19 @@ from .exceptions import InvalidCharacterError
 
 class OperatorDictionary:
     __operators = {
-        "+":Addition(),
-        "*": Multiplication(),
-        "/": Division(),
-        "^": Power(),
-        "%": Modulo(),
-        "$":Maximum(),
-        "&":Minimum(),
-        "@":Average(),
-        "~":Negation(),
-        "!":Factorial(),
-        "unary_minus":UnaryMinus(),
-        "sign_minus":SignMinus(),
-        "subtract_minus":Subtraction()
+        Addition.symbol: Addition(),
+        Multiplication.symbol: Multiplication(),
+        Division.symbol: Division(),
+        Power.symbol: Power(),
+        Modulo.symbol: Modulo(),
+        Maximum.symbol: Maximum(),
+        Minimum.symbol: Minimum(),
+        Average.symbol: Average(),
+        Negation.symbol: Negation(),
+        Factorial.symbol: Factorial(),
+        "unary_minus": UnaryMinus(),
+        "sign_minus": SignMinus(),
+        "subtract_minus": Subtraction()
     }
 
 

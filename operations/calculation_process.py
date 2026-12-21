@@ -28,4 +28,7 @@ class CalculationProcess:
         except ValueError as error:
             return f"Undefined calculation: {error}"
 
+        except Exception as error:
+            return f"Unexpected error: {error}"
+
         return result

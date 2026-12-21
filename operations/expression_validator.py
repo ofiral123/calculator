@@ -34,7 +34,7 @@ class ExpressionValidator:
                 return "INFIX"
             elif isinstance(item,MathOperation)  and item.position==Position.POSTFIX:
                 return "POSTFIX"
-            raise ValueError("Unknown item type")
+            raise RuntimeError("Unknown item type")
 
         @staticmethod
         def _validate_boundaries(expression_list):
