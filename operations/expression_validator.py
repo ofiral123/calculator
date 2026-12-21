@@ -45,9 +45,9 @@ class ExpressionValidator:
             first_item=ExpressionValidator._get_key(expression_list[0])
             last_item=ExpressionValidator._get_key(expression_list[-1])
             if first_item !="NUMBER" and first_item !="OPEN_PARENTHESIS" and not (isinstance(expression_list[0],MathOperation) and  expression_list[0].position==Position.PREFIX):
-                raise InvalidExpressionError("Invalid start of expression")
+                raise InvalidExpressionError(f"Expression cannot start with {expression_list[0]}")
             if last_item !="NUMBER" and last_item !="CLOSE_PARENTHESIS" and last_item !="POSTFIX":
-                raise InvalidExpressionError("Invalid end of expression")
+                raise InvalidExpressionError(f"Expression cannot end with {expression_list[-1]}")
 
         @staticmethod
         def _validate_parentheses(expression_list):
@@ -69,7 +69,7 @@ class ExpressionValidator:
                 item=cls._get_key(expression_list[i])
                 next_item=cls._get_key(expression_list[i+1])
                 if next_item not in cls.__allowed_next[item]:
-                    raise InvalidExpressionError("Invalid order")
+                    raise InvalidExpressionError(f"{expression_list[i+1]} cannot appear after {expression_list[i]}")
         @classmethod
         def validate(cls, expression_list):
             cls._validate_boundaries(expression_list)

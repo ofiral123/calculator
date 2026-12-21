@@ -15,3 +15,6 @@ class MathOperation(ABC):
         Returns the result of applying the operator to the operands
         """
         pass
+
+    def __str__(self) -> str:
+        return self.symbol
