@@ -10,4 +10,22 @@ class CalculationProcess:
         expression_list = ExpressionAnalyzer.analyze(expression)
         ExpressionValidator.validate(expression_list)
         return ExpressionSolver.solve(expression_list)
-    
+
+    @staticmethod
+    def calculate(expression: str) -> float | str:
+        try:
+            result = CalculationProcess._calculation_process(expression)
+
+        except CalculatorInputError as error:
+            return f"Syntax error: {error}"
+
+        except ZeroDivisionError:
+            return "Undefined calculation: Cannot divide by zero"
+
+        except OverflowError:
+            return "Calculation error: Result is too large"
+
+        except ValueError as error:
+            return f"Undefined calculation: {error}"
+
+        return result
