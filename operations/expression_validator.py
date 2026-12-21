@@ -39,7 +39,7 @@ class ExpressionValidator:
         @staticmethod
         def _validate_boundaries(expression_list):
             if not expression_list:
-                raise InvalidExpressionError("Empty expression list")
+                raise InvalidExpressionError("Empty expression  ")
             first_item=ExpressionValidator._get_key(expression_list[0])
             last_item=ExpressionValidator._get_key(expression_list[-1])
             if first_item !="NUMBER" and first_item !="OPEN_PARENTHESIS" and not (isinstance(expression_list[0],MathOperation) and  expression_list[0].position==Position.PREFIX):

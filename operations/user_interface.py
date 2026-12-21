@@ -5,13 +5,13 @@ class UserInterface:
     @staticmethod
     def run_calculator() -> None:
         expression = input("Enter an expression or type 'done' to exit: ")
-        while expression != "done":
+        while expression.strip().lower() != "done":
             result = CalculationProcess.calculate(expression)
             if type(result) == str:
                 print(result)
             else:
                 expression = expression.replace(" ", "").replace("\t", "")
-                if result%1==0:
+                if str(result).endswith(".0"):
                     print(f"{expression} = {int(result)}")
                 else:
                     print(f"{expression} = {result}")
