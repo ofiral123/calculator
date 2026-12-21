@@ -27,7 +27,10 @@ class ExpressionAnalyzer:
                 i+=1
             if save_num:
                 try:
-                    expression_list.append(float("".join(save_num)))
+                    result = float("".join(save_num))
+                    if result == float("inf"):
+                        raise OverflowError
+                    expression_list.append(result)
 
                 except ValueError:
                     raise InvalidNumberError(f"Invalid number: {''.join(save_num)}")
