@@ -1,6 +1,6 @@
 from .position import Position
 from .math_operation import MathOperation
-from .unary_minus import UnaryMinus
+from .operators import UnaryMinus
 from .operator_dictionary import OperatorDictionary
 from .exceptions import InvalidNumberError
 

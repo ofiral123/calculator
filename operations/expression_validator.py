@@ -1,8 +1,6 @@
 from .position import Position
 from .math_operation import MathOperation
-from .unary_minus import UnaryMinus
-from .sign_minus import SignMinus
-from .negation import Negation
+from .operators import UnaryMinus, SignMinus, Negation
 from .exceptions import InvalidExpressionError
 
 

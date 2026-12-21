@@ -10,7 +10,7 @@ class UserInterface:
             if type(result) == str:
                 print(result)
             else:
-
+                expression = expression.replace(" ", "").replace("\t", "")
                 if result%1==0:
                     print(f"{expression} = {int(result)}")
                 else:
