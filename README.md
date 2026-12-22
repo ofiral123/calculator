@@ -75,6 +75,10 @@ Each operator class inherits from one of these classes and has its own symbol an
 
 This makes it easier to add new operators without changing the main algorithm
 
+**Add operator**
+To add a new operator, create a class that inherits from UnaryOperation or BinaryOperation,
+define its symbol, priority and position, implement the calculate method,
+add the operator to the dictionary.
 
 **The three types of minus**
 
