@@ -7,7 +7,7 @@ class MathOperation(ABC):
 
     symbol: str
     num_of_operands: int
-    priority: int|float
+    priority: int | float
     position: Position
 
     @abstractmethod
@@ -24,12 +24,15 @@ class MathOperation(ABC):
         """Return the symbol of the operator."""
         return self.symbol
 
-class UnaryOperation(MathOperation,ABC):
+
+class UnaryOperation(MathOperation, ABC):
     """Base class for operations with one operand."""
 
-    num_of_operands=1
+    num_of_operands = 1
 
-class BinaryOperation(MathOperation,ABC):
+
+class BinaryOperation(MathOperation, ABC):
     """Base class for operations with two operands."""
+
     position = Position.INFIX
     num_of_operands = 2

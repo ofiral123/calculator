@@ -7,7 +7,8 @@ class Addition(BinaryOperation):
     priority = 1
 
     def calculate(self, operands: list[int | float]) -> int | float:
-        return operands[0]+operands[1]
+        return operands[0] + operands[1]
+
 
 class Subtraction(BinaryOperation):
     symbol = "-"
@@ -18,7 +19,6 @@ class Subtraction(BinaryOperation):
 
 
 class Division(BinaryOperation):
-
     symbol = "/"
     priority = 2
 
@@ -32,8 +32,9 @@ class Division(BinaryOperation):
 
 
 class Multiplication(BinaryOperation):
-    symbol = '*'
+    symbol = "*"
     priority = 2
+
     def calculate(self, operands: list[int | float]) -> int | float:
         return operands[0] * operands[1]
 
@@ -118,10 +119,10 @@ class Factorial(UnaryOperation):
         if operands[0] % 1 != 0 or operands[0] < 0:
             raise ValueError("Factorial requires a non negative integer")
         # 170 is the largest factorial input within the float range.
-        elif operands[0]>170:
+        elif operands[0] > 170:
             raise OverflowError
         result = 1
-        for i in range(1,int(operands[0]) + 1):
+        for i in range(1, int(operands[0]) + 1):
             result *= i
 
         return result

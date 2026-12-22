@@ -7,7 +7,6 @@ from .exceptions import CalculatorInputError
 class CalculationProcess:
     """Manages the calculation process and handles errors."""
 
-
     @staticmethod
     def _calculation_process(expression: str) -> int | float:
         """Analyze, validate and solve the expression."""

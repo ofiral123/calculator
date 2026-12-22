@@ -11,7 +11,7 @@ class UserInterface:
         expression = input("Enter an expression or type 'done' to exit: ")
         while expression.strip().lower() != "done":
             result = CalculationProcess.calculate(expression)
-            if type(result) == str:
+            if isinstance(result, str):
                 print(result)
             else:
                 # Remove spaces and tabs before displaying the expression.
