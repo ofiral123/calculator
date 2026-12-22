@@ -22,7 +22,7 @@ class ExpressionValidator:
 
 
         @staticmethod
-        def _get_key(item: float | MathOperation | str) -> str:
+        def _get_key(item: float|int | MathOperation | str) -> str:
             """Return the element type used for validation."""
             if isinstance(item, (int, float)):
                 return "NUMBER"
@@ -47,7 +47,7 @@ class ExpressionValidator:
         def _validate_boundaries(expression_list):
             """Check that the expression is not empty and has valid first and last elements."""
             if not expression_list:
-                raise InvalidExpressionError("Empty expression  ")
+                raise InvalidExpressionError("Empty expression")
             first_item=ExpressionValidator._get_key(expression_list[0])
             last_item=ExpressionValidator._get_key(expression_list[-1])
             if first_item !="NUMBER" and first_item !="OPEN_PARENTHESIS" and not (isinstance(expression_list[0],MathOperation) and  expression_list[0].position==Position.PREFIX):

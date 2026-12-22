@@ -22,12 +22,13 @@ class OperatorDictionary:
         "subtract_minus": Subtraction()
     }
 
-    """
-    Return the operator matching the given key.
-    Raise InvalidCharacterError if the key is unknown.
-    """
+
     @classmethod
     def get_operator(cls, key: str) -> MathOperation:
+        """
+            Return the operator matching the given key.
+            Raise InvalidCharacterError if the key is unknown.
+            """
         if key not in cls.__operators:
             raise InvalidCharacterError(f"Unknown character: {key}")
         return cls.__operators[key]
