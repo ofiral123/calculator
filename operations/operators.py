@@ -135,7 +135,7 @@ class SignMinus(UnaryOperation):
 class UnaryMinus(UnaryOperation):
     symbol = "-"
     # Lower priority than power but higher than addition and subtraction
-    priority = 2
+    priority = 2.5
     position = Position.PREFIX
 
     def calculate(self, operands: list[int | float]) -> int | float:
