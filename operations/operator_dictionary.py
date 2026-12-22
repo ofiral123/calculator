@@ -14,6 +14,7 @@ class OperatorDictionary:
         Average.symbol: Average(),
         Negation.symbol: Negation(),
         Factorial.symbol: Factorial(),
+        DigitSum.symbol: DigitSum(),
         "unary_minus": UnaryMinus(),
         "sign_minus": SignMinus(),
         "subtract_minus": Subtraction()

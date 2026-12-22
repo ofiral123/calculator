@@ -135,8 +135,28 @@ class SignMinus(UnaryOperation):
 class UnaryMinus(UnaryOperation):
     symbol = "-"
     # Lower priority than power but higher than addition and subtraction
-    priority = 2
+    priority = 2.5
     position = Position.PREFIX
 
     def calculate(self, operands: list[int | float]) -> int | float:
         return -operands[0]
+
+
+class DigitSum(UnaryOperation):
+    symbol = "#"
+    priority = 6
+    position = Position.POSTFIX
+
+    def calculate(self, operands: list[int | float]) -> int | float:
+        if operands[0] <= 0:
+            raise ValueError("Digit sum requires a positive number")
+
+        result = 0
+
+        for digit in str(operands[0]):
+            if digit == "e":
+                break
+            if digit != ".":
+                result += int(digit)
+
+        return result
