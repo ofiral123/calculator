@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from .position import Position
 
 
+"""Base class for all mathematical operations."""
 class MathOperation(ABC):
     symbol: str
     num_of_operands: int
@@ -18,14 +19,15 @@ class MathOperation(ABC):
         """
         pass
 
+    """Return the symbol of the operator."""
     def __str__(self) -> str:
         return self.symbol
 
-
+"""Base class for operations with one operand."""
 class UnaryOperation(MathOperation,ABC):
     num_of_operands=1
 
-
+"""Base class for operations with two operands."""
 class BinaryOperation(MathOperation,ABC):
     position = Position.INFIX
     num_of_operands = 2
