@@ -5,14 +5,18 @@ from .exceptions import CalculatorInputError
 
 
 class CalculationProcess:
+    """Manages the calculation process and handles errors."""
+
     @staticmethod
     def _calculation_process(expression: str) -> int | float:
+        """Analyze, validate and solve the expression."""
         expression_list = ExpressionAnalyzer.analyze(expression)
         ExpressionValidator.validate(expression_list)
         return ExpressionSolver.solve(expression_list)
 
     @staticmethod
     def calculate(expression: str) -> int | float | str:
+        """Return the calculation result or an appropriate error message."""
         try:
             result = CalculationProcess._calculation_process(expression)
 
