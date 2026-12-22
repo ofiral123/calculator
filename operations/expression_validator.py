@@ -18,7 +18,7 @@ class ExpressionValidator:
 
         @staticmethod
         def _get_key(item: float | MathOperation | str) -> str:
-            if type(item) is float:
+            if isinstance(item, (int, float)):
                 return "NUMBER"
             elif item == "(":
                 return "OPEN_PARENTHESIS"

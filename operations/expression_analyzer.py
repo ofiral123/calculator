@@ -10,10 +10,10 @@ class ExpressionAnalyzer:
 
 
     @staticmethod
-    def analyze(expression: str) ->list[float|MathOperation|str]:
+    def analyze(expression: str) ->list[int | float | MathOperation | str]:
         """
             Receive a string and convert it into a list.
-            Convert numbers to floats, keep parentheses as strings,
+            Convert numbers to floats or int, keep parentheses as strings,
             and convert operators to their matching objects.
             Distinguish between the three types of minus.
             """
@@ -27,8 +27,20 @@ class ExpressionAnalyzer:
                 i+=1
             if save_num:
                 try:
-                    result = float("".join(save_num))
-                    if result == float("inf"):
+                    number = "".join(save_num)
+
+                    if number.count(".") == 1 and number != ".":
+                        number = number.rstrip("0").removesuffix(".")
+
+                    if number == "":
+                        number = "0"
+
+                    if "." in number:
+                        result = float(number)
+                    else:
+                        result = int(number)
+
+                    if abs(float(result)) == float("inf"):
                         raise OverflowError
                     expression_list.append(result)
 
@@ -50,7 +62,7 @@ class ExpressionAnalyzer:
 
 
     @staticmethod
-    def _identify_minus(expression_list:list[float|MathOperation|str]) ->str:
+    def _identify_minus(expression_list:list[int | float | MathOperation | str]) ->str:
         """
            Identify the minus type based on the previous element
            and return its matching dictionary key.
@@ -59,7 +71,7 @@ class ExpressionAnalyzer:
         if not expression_list or expression_list[-1]=="(" or isinstance(expression_list[-1], UnaryMinus):
             return "unary_minus"
         # subtraction is after a number, a closing parenthesis or a postfix operator
-        if expression_list[-1]==")" or type(expression_list[-1]) == float or isinstance(expression_list[-1], MathOperation) and expression_list[-1].position==Position.POSTFIX:
+        if expression_list[-1]==")" or isinstance(expression_list[-1], (int, float))     or isinstance(expression_list[-1], MathOperation) and expression_list[-1].position==Position.POSTFIX:
             return "subtract_minus"
         # Return the remaining minus type.
         return "sign_minus"

@@ -9,7 +9,7 @@ class MathOperation(ABC):
     position: Position
 
     @abstractmethod
-    def calculate(self, operands: list[float]) -> float:
+    def calculate(self, operands: list[int | float]) -> int | float:
         """
         Calculate the result of the operation
 

@@ -7,13 +7,13 @@ class ExpressionSolver:
     @staticmethod
     def _are_operands_available( expression_list, index):
         if expression_list[index].position==Position.INFIX:
-            if index==0 or index==len(expression_list)-1 or not (type(expression_list[index-1])==float and type(expression_list[index+1])==float):
+            if index==0 or index==len(expression_list)-1 or not (isinstance(expression_list[index - 1], (int, float)) and isinstance(expression_list[index + 1], (int, float))):
                 return False
         elif expression_list[index].position==Position.PREFIX:
-            if index==len(expression_list)-1 or not type(expression_list[index+1])==float:
+            if index==len(expression_list)-1 or not isinstance(expression_list[index + 1], (int, float)):
                 return False
         elif expression_list[index].position==Position.POSTFIX:
-            if index==0  or not type(expression_list[index-1])==float:
+            if index==0  or not isinstance(expression_list[index - 1], (int, float)):
                 return False
 
         return True
@@ -52,7 +52,7 @@ class ExpressionSolver:
                 result = expression_list[between].calculate([expression_list[after]])
                 expression_list[between:after + 1] = [result]
 
-            if result == float("inf") or result == float("-inf"):
+            if abs(float(result)) == float("inf"):
                 raise OverflowError
 
         return expression_list[0]

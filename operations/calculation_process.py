@@ -6,13 +6,13 @@ from .exceptions import CalculatorInputError
 
 class CalculationProcess:
     @staticmethod
-    def _calculation_process(expression: str) -> float:
+    def _calculation_process(expression: str) -> int | float:
         expression_list = ExpressionAnalyzer.analyze(expression)
         ExpressionValidator.validate(expression_list)
         return ExpressionSolver.solve(expression_list)
 
     @staticmethod
-    def calculate(expression: str) -> float | str:
+    def calculate(expression: str) -> int | float | str:
         try:
             result = CalculationProcess._calculation_process(expression)
 
